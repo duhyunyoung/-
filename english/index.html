@@ -61,7 +61,7 @@
   .btn.primary{background:linear-gradient(135deg,#7c6cff,#a86cff);box-shadow:0 12px 26px -12px rgba(124,108,255,.9)}
   .btn.big{width:100%;height:58px;margin-top:18px;font-size:17px}
   .btn.ghost{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.14);color:#e6e9ff}
-  .btn.small{height:46px;font-size:14px;flex:1}
+  .btn.small{height:46px;font-size:14px}
 
   .sec-title{font-size:13px;font-weight:800;color:#98a0c4;margin:26px 2px 12px;letter-spacing:.2px}
   .stages{display:flex;flex-direction:column;gap:11px}
@@ -104,6 +104,9 @@
   .dots span{width:24px;height:5px;border-radius:99px;background:rgba(255,255,255,.14);transition:background .2s}
   .dots span.on{background:var(--c1,#a99bff)}
 
+  .learn-center{flex:1;display:flex;flex-direction:column;justify-content:center;gap:12px;padding:4px 0}
+  .learn-center .btn{flex:none}
+
   .card{flex:none;border-radius:26px;padding:22px 20px 20px;
         background:linear-gradient(165deg,rgba(255,255,255,.10),rgba(255,255,255,.035));
         border:1px solid rgba(255,255,255,.12);box-shadow:0 22px 48px -28px rgba(0,0,0,.95)}
@@ -113,6 +116,7 @@
   .en{font-size:27px;line-height:1.32;font-weight:800;letter-spacing:-.7px;margin-top:16px;word-break:keep-all}
   .ph{margin-top:11px;font-size:16px;font-weight:700;color:#ffd166;letter-spacing:-.2px}
   .ph::before{content:"🗣 ";}
+  .ph:empty::before{content:""}
   .ko{margin-top:14px;padding-top:14px;border-top:1px dashed rgba(255,255,255,.14);
       font-size:15px;line-height:1.5;color:#b9c0e0;font-weight:600}
   body.hint-off .ph{display:none}
@@ -138,7 +142,7 @@
   .qhead{width:100%;display:flex;align-items:center;justify-content:space-between;margin:6px 0 2px}
   .qcount{font-size:12px;font-weight:800;color:#98a0c4}
   .qcount b{color:#ffd166}
-  .ch-card{width:100%;margin-top:14px;border-radius:26px;padding:24px 20px 22px;text-align:center;
+  .ch-card{width:100%;margin:auto 0;border-radius:26px;padding:24px 20px 22px;text-align:center;
            background:linear-gradient(165deg,rgba(255,255,255,.10),rgba(255,255,255,.03));
            border:1px solid rgba(255,255,255,.12);box-shadow:0 22px 48px -28px rgba(0,0,0,.95)}
   .ring{width:104px;height:104px;border-radius:50%;margin:0 auto;display:grid;place-items:center;position:relative;
@@ -203,7 +207,7 @@
   .sw.on{background:#22c55e}
   .sw.on::after{transform:translateX(21px)}
   .sheet-actions{display:flex;gap:9px;margin-top:18px}
-  .sheet-actions .btn{height:52px;font-size:15px}
+  .sheet-actions .btn{flex:1;height:52px;font-size:15px}
 
   /* ---------- toast ---------- */
   #toast{position:fixed;left:50%;bottom:calc(100px + env(safe-area-inset-bottom));transform:translate(-50%,14px);
@@ -258,7 +262,8 @@
     </div>
     <div class="learn-body">
       <div class="dots" id="learnDots"></div>
-      <div class="card" id="learnCard">
+      <div class="learn-center">
+        <div class="card" id="learnCard">
         <div class="who" id="learnWho">🙂 상대</div>
         <div class="en" id="learnEn">—</div>
         <div class="ph" id="learnPh"></div>
@@ -268,7 +273,8 @@
           <button class="spd" id="spdNorm"><b>🔊 1.0x</b><span>보통 속도</span></button>
         </div>
       </div>
-      <button class="btn ghost small" id="btnPlayAll" style="margin-top:12px;height:46px">▶︎ 이 스테이지 대화로 듣기</button>
+        <button class="btn ghost small" id="btnPlayAll" style="height:46px">▶︎ 이 스테이지 대화로 듣기</button>
+      </div>
     </div>
     <div class="learn-foot">
       <button class="btn ghost prev" id="btnPrev">← 이전</button>
