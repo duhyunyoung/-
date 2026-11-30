@@ -50,7 +50,7 @@
   .hero-h b{color:#ffd166}
   .hero-p{font-size:13px;line-height:1.55;color:#b9c0e0;margin-top:9px}
   .prog-row{display:flex;align-items:center;gap:10px;margin-top:16px}
-  .prog{flex:1;height:9px;border-radius:99px;background:rgba(255,255,255,.12);overflow:hidden}
+  .prog{flex:1;height:9px;border-radius:99px;background:rgba(255,255,255,.09);overflow:hidden;box-shadow:inset 0 0 0 1px rgba(255,255,255,.06)}
   .prog-bar{height:100%;width:0%;border-radius:99px;background:linear-gradient(90deg,#7c6cff,#ff8f6b);transition:width .45s cubic-bezier(.2,.8,.2,1)}
   .prog-txt{font-size:12px;font-weight:800;color:#cfd5f2;white-space:nowrap}
 
@@ -148,7 +148,7 @@
   .ring{width:104px;height:104px;border-radius:50%;margin:0 auto;display:grid;place-items:center;position:relative;
         background:conic-gradient(#7c6cff 360deg, rgba(255,255,255,.10) 0)}
   .ring::after{content:"";position:absolute;inset:7px;border-radius:50%;background:#12162c}
-  .ring b{position:relative;font-size:30px;font-weight:800;letter-spacing:-1px}
+  .ring b{position:relative;z-index:1;font-size:30px;font-weight:800;letter-spacing:-1px}
   .ring.done{background:conic-gradient(#ff8f6b 360deg, rgba(255,255,255,.10) 0)}
   .ring.done b{font-size:26px}
 
@@ -763,7 +763,7 @@
     CH.first = CH.queue.length + (CH.queue.length - 1);
     CH.known = 0;
     CH.firstKnown = 0;
-    CH.appeared = {};
+    CH.seen = {};
     CH.revealed = false;
     var el = $('screen-ch');
     el.style.setProperty('--c1', stage.c1);
@@ -785,6 +785,7 @@
     var idx = CH.queue[0];
     var line = CH.stage.lines[idx];
     CH.revealed = false;
+    if(CH.seen[idx] === undefined) CH.seen[idx] = 0;   // 0 = 처음 보는 중
 
     $('qPromptBox').classList.remove('hidden');
     $('qAnsBox').classList.add('hidden');
@@ -855,7 +856,8 @@
   function markKnown(){
     var idx = CH.queue.shift();
     CH.known++;
-    if(!CH.appeared[idx]){ CH.appeared[idx] = 1; CH.firstKnown++; }
+    if(CH.seen[idx] === 0) CH.firstKnown++;            // 첫 시도에 바로 맞힌 문장
+    CH.seen[idx] = 3;
     state.known[CH.stage.id + '_' + idx] = true;
     save();
     updateChrome();
@@ -864,6 +866,7 @@
   }
   function markRetry(){
     var idx = CH.queue.shift();
+    CH.seen[idx] = 2;                                  // 틀린 문장은 첫 시도 집계에서 제외
     CH.queue.push(idx);            // 틀린 문장은 뒤로 보내 자동 반복
     updateChrome();
     speak(CH.stage.lines[idx].en, state.rate);
