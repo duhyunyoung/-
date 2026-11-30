@@ -16,7 +16,7 @@
 <div class="wrap">
   <div>
     <h3>iPhone 14/15 · 390×844 CSS px</h3>
-    <div class="phone"><iframe id="f" src="https://duhyunyoung.github.io/-/english/"></iframe></div>
+    <div class="phone"><iframe id="f"></iframe></div>
   </div>
   <div>
     <h3>runtime</h3>
@@ -27,6 +27,7 @@
   var log = document.getElementById('log');
   var f = document.getElementById('f');
   var errs = [];
+  f.src = 'https://duhyunyoung.github.io/-/english/?t=' + Date.now();
   f.addEventListener('load', function(){
     try{
       var w = f.contentWindow;
